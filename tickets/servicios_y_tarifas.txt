@@ -1,0 +1,21 @@
+TERAMORPHOSIS · SOFTWARE PARA MICRO Y PEQUEÑOS NEGOCIOS
+Documento interno: TARIFAS DE REFERENCIA Y HORARIOS 2026
+
+HORARIO DE SOPORTE
+- Lunes a viernes de 9:00 a 18:00 horas.
+- Sábados de 10:00 a 14:00 horas, solo urgencias de clientes con plan de mantenimiento.
+- Domingos y días festivos: sin servicio.
+
+TARIFAS DE REFERENCIA (NO INCLUYEN IVA)
+- Plan de mantenimiento mensual (respaldos, actualizaciones y 2 horas de soporte): $1,200 MXN al mes.
+- Renovación e instalación de certificado SSL: $650 MXN.
+- Configuración de correo del dominio (SPF, DKIM y DMARC): $900 MXN.
+- Optimización de velocidad de un sitio: $2,400 MXN.
+- Migración de sitio a otro hosting: $3,500 MXN.
+- Hora de soporte fuera de plan: $450 MXN.
+
+FORMAS DE PAGO
+- Transferencia bancaria.
+- Anticipo del 50 % en proyectos de más de $2,000 MXN.
+
+Las tarifas son de referencia. La cotización final la entrega la directora después de revisar el sitio.

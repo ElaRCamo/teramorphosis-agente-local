@@ -1,0 +1,26 @@
+TICKET TCK-2026-104 · EL SITIO TARDA MÁS DE 8 SEGUNDOS EN CARGAR
+Teramorphosis · Soporte y mantenimiento de sitios web
+Fecha de apertura: 2 de diciembre de 2026
+Estado: ABIERTO
+(Datos ficticios para fines de práctica)
+
+CLIENTE
+Negocio: Estética Glam Studio
+Giro: estética
+Contacto: Valeria Núñez Cabrera
+Teléfono: 442 120 5598
+Correo: valeria@glamstudio-ejemplo.mx
+Acceso al hosting: usuario glam_admin · contraseña Gl4m-Studio
+
+PROBLEMA REPORTADO
+La galería de trabajos tarda más de 8 segundos en cargar desde el celular y las clientas se salen
+antes de ver los precios.
+
+CAUSA PROBABLE
+Las fotos de la galería pesan de 5 a 8 MB cada una y no se comprimen.
+
+PENDIENTES
+- Diagnóstico de velocidad: SÍ
+- Comprimir y convertir las fotos a WebP: PENDIENTE
+- Activar la carga diferida de imágenes: PENDIENTE
+- Cotización aprobada por el cliente: NO

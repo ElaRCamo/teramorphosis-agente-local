@@ -1,0 +1,15 @@
+# Asistente local de Teramorphosis · Python 3.13 en Windows
+# PyTorch solo se usa para convertir el modelo: se pide la versión para CPU (más ligera)
+--extra-index-url https://download.pytorch.org/whl/cpu
+openvino-genai>=2026.0
+openvino>=2026.0
+optimum-intel[openvino]>=2.4
+nncf>=3.3
+huggingface_hub>=0.30,<2.0
+pyyaml>=6.0
+scikit-learn>=1.5
+# scipy 1.18 trae un DLL nuevo (pyduccfft) que el Control inteligente de aplicaciones de Windows 11 bloquea
+scipy>=1.12,<1.17
+psutil>=6.0
+requests>=2.32
+python-dotenv>=1.0

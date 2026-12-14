@@ -1,0 +1,28 @@
+TICKET TCK-2026-103 · MIGRACIÓN DEL SITIO A UN HOSTING NUEVO
+Teramorphosis · Soporte y mantenimiento de sitios web
+Fecha de apertura: 24 de noviembre de 2026
+Estado: EN PROCESO
+(Datos ficticios para fines de práctica)
+
+CLIENTE
+Negocio: Ferretería Hidalgo
+Giro: ferretería
+Contacto: Joaquín Ramírez Olvera
+Teléfono: 442 667 2081
+Correo: joaquin.ramirez@ferrehidalgo-ejemplo.mx
+Acceso al hosting: usuario ferre_hidalgo · contraseña H1dalgo_2026
+
+PROBLEMA REPORTADO
+El hosting actual vence el 31 de diciembre de 2026 y el cliente quiere cambiarse a uno más barato
+sin perder el catálogo de productos ni los correos.
+
+PENDIENTES
+- Respaldo completo del sitio y la base de datos: PENDIENTE
+- Respaldo de los buzones de correo: NO REALIZADO
+- Contratar el hosting nuevo: SÍ
+- Cambio de DNS al hosting nuevo: PENDIENTE (después del respaldo)
+- Prueba del catálogo en el hosting nuevo: PENDIENTE
+- Anticipo del 50 %: SÍ
+
+OBSERVACIONES
+El cliente pide terminar antes del 20 de diciembre de 2026 por la temporada alta.

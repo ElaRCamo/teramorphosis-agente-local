@@ -1,0 +1,33 @@
+TICKET TCK-2026-101 · EL FORMULARIO DE CONTACTO NO ENVÍA CORREOS
+Teramorphosis · Soporte y mantenimiento de sitios web
+Fecha de apertura: 3 de noviembre de 2026 · Fecha de cierre: 5 de noviembre de 2026
+Estado: RESUELTO
+(Datos ficticios para fines de práctica)
+
+CLIENTE
+Negocio: Panadería La Espiga
+Giro: panadería
+Contacto: Rosa Martínez Ugalde
+Teléfono: 442 318 7720
+Correo: rosa.martinez@laespiga-ejemplo.mx
+Acceso al hosting: usuario espiga_admin · contraseña Esp1ga-2026
+
+PROBLEMA REPORTADO
+Los clientes llenaban el formulario de pedidos especiales del sitio, pero los mensajes nunca llegaban
+al correo del negocio. La dueña pensó que nadie le escribía y perdió pedidos de pasteles durante dos semanas.
+
+CAUSA ENCONTRADA
+El dominio no tenía configurado el registro SPF, así que los proveedores de correo marcaban los mensajes
+del formulario como sospechosos y los mandaban a spam o los rechazaban.
+
+SOLUCIÓN APLICADA
+Se agregó el registro SPF y la firma DKIM en el DNS del dominio. El formulario ahora envía con una cuenta
+autenticada y además guarda cada pedido en una hoja de respaldo.
+
+PENDIENTES
+- Prueba de envío desde el celular del cliente: SÍ
+- Capacitación para revisar la hoja de respaldo: PENDIENTE
+- Factura del servicio: NO ENVIADA
+
+TIEMPO INVERTIDO
+2.5 horas

@@ -1,0 +1,31 @@
+TICKET TCK-2026-102 · EL NAVEGADOR MARCA EL SITIO COMO "NO SEGURO"
+Teramorphosis · Soporte y mantenimiento de sitios web
+Fecha de apertura: 10 de noviembre de 2026 · Fecha de cierre: 10 de noviembre de 2026
+Estado: RESUELTO
+(Datos ficticios para fines de práctica)
+
+CLIENTE
+Negocio: Consultorio Dental Sonríe
+Giro: consultorio dental
+Contacto: Héctor Salinas Prado
+Teléfono: 442 905 1134
+Correo: hsalinas@sonrie-ejemplo.mx
+Acceso al hosting: usuario sonrie_web · contraseña S0nrie!web
+
+PROBLEMA REPORTADO
+Los pacientes avisaron que Chrome mostraba "No seguro" al entrar a la página para agendar citas,
+y varios dejaron de reservar en línea.
+
+CAUSA ENCONTRADA
+El certificado SSL del dominio venció el 8 de noviembre porque la renovación era manual y nadie la hizo.
+
+SOLUCIÓN APLICADA
+Se instaló un certificado nuevo con renovación automática y una alerta 15 días antes de que venza.
+Se revisó que el formulario de citas use HTTPS en todas sus páginas.
+
+PENDIENTES
+- Revisión de la alerta de vencimiento: SÍ
+- Factura del servicio: SÍ
+
+TIEMPO INVERTIDO
+1 hora

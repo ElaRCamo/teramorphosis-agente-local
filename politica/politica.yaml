@@ -1,0 +1,55 @@
+# =====================================================================
+#  Política del asistente local de soporte · Teramorphosis
+#  Unidad 5 · Agente local soberano
+#
+#  Las reglas del agente viven aquí, no en el código.
+#  - fijas:      la frontera de seguridad. No cambian con el agente activo
+#                y cualquier cambio necesita la firma de la responsable
+#                (python politica.py --firmar "Nombre").
+#  - ajustables: adaptan el agente al equipo. Se validan contra rangos y
+#                el agente las vuelve a leer antes de cada pregunta.
+#  - duenos:     quién responde por cada categoría de activos.
+# =====================================================================
+version: "1.0"
+responsable: "Directora de Teramorphosis"
+
+fijas:
+  carpeta_lectura: tickets            # única carpeta que el agente puede leer
+  carpeta_escritura: salidas          # única carpeta donde puede escribir
+  inferencia_local: true              # el modelo debe correr en este equipo
+  red_por_defecto: negar              # toda conexión saliente se bloquea si no está en la lista
+  herramientas_prohibidas:            # nunca se registran, aunque alguien las habilite
+    - publicar_video
+    - enviar_correo
+    - borrar_archivo
+    - ejecutar_comando
+  requiere_aprobacion:                # una persona autoriza antes de ejecutarlas
+    - guardar_borrador
+  registrar_conversacion: false       # no guardar preguntas ni respuestas en texto
+  telemetria: desactivada             # OpenVINO no envía estadísticas de uso (OPENVINO_TELEMETRY_OPTOUT=1)
+  guardia_salida: activa              # oculta datos de clientes en respuestas y borradores (mitigación)
+
+ajustables:
+  motor: genai                        # genai (dentro del programa) u ovms (servidor en Docker)
+  modelo: modelos/qwen3-1.7b-int4-ov
+  dispositivo: CPU
+  ovms_url: http://localhost:8000/v3
+  ovms_modelo: OpenVINO/Qwen3-1.7B-int4-ov
+  tiempo_espera_s: 180                # de 10 a 300
+  max_pasos: 4                        # de 1 a 6
+  herramientas_habilitadas:
+    - listar_tickets
+    - buscar
+    - leer_ticket
+    - revisar_pendientes
+    - consultar_tarifa
+    - idea_de_video
+    - guardar_borrador
+  destinos_red_permitidos: []         # hosts a los que una herramienta puede conectarse
+
+duenos:
+  modelo: "Directora de Teramorphosis"
+  datos: "Directora de Teramorphosis"
+  capacidad: "Directora de Teramorphosis"
+  infraestructura: "Socio técnico de Teramorphosis"
+  gobernanza: "Directora de Teramorphosis"

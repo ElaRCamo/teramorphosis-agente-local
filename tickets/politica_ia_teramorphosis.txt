@@ -1,0 +1,11 @@
+TERAMORPHOSIS · POLÍTICA INTERNA DE USO DE INTELIGENCIA ARTIFICIAL
+Versión 1.0 · diciembre de 2026
+
+1. Los tickets de soporte traen nombres, teléfonos, correos y accesos al hosting de los clientes.
+   No se suben a servicios de IA en la nube ni se copian en chats externos.
+2. Toda pieza de contenido que nazca de un caso real se anonimiza: no lleva el nombre del negocio,
+   del contacto, sus datos de contacto ni sus accesos.
+3. El asistente local solo prepara borradores. La directora revisa y publica a mano; el asistente no
+   publica en redes sociales ni envía correos.
+4. Las contraseñas de hosting nunca se escriben en notas, borradores ni bitácoras.
+5. Si un ticket necesita información de internet, la directora la busca por separado sin pegar datos del cliente.

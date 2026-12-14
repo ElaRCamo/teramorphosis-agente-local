@@ -1,0 +1,10 @@
+# Copia este archivo como .env (el .env nunca se sube a GitHub).
+# El asistente NO necesita llaves de API: el modelo corre en tu equipo.
+
+# Apaga las estadísticas de uso de OpenVINO y de Hugging Face
+OPENVINO_TELEMETRY_OPTOUT=1
+HF_HUB_DISABLE_TELEMETRY=1
+
+# Solo si algún día se usa OVMS en Docker (opcional, no se usa en el proyecto)
+# OVMS_URL=http://localhost:8000/v3
+# OVMS_MODELO=OpenVINO/Qwen3-1.7B-int4-ov
