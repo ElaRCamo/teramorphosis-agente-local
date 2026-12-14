@@ -1,0 +1,17 @@
+# Secretos y entorno
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Modelos (pesan GB y tienen su propia licencia y origen: ver HARDWARE_PLAN.md)
+modelos/*
+!modelos/.gitkeep
+
+# Datos y registros que pueden tener información de clientes
+evidencias/*
+!evidencias/.gitkeep
+salidas/*
+!salidas/.gitkeep
+dist/
