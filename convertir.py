@@ -50,18 +50,23 @@ def main() -> int:
     ap.add_argument("--precision", default="int4", choices=list(OPCIONES))
     args = ap.parse_args()
 
-    cli = shutil.which("optimum-cli") or str(Path(sys.executable).parent / "optimum-cli.exe")
-    if not Path(cli).exists() and not shutil.which("optimum-cli"):
+    try:
+        import optimum.commands.optimum_cli  # noqa: F401
+    except ImportError:
         print("No encuentro optimum-cli. Activa el entorno: .venv\\Scripts\\activate")
         return 1
+    # Se llama a optimum-cli a través de python (firmado) y no con optimum-cli.exe:
+    # el Control inteligente de aplicaciones de Windows bloquea ese .exe sin firma.
+    cli = [sys.executable, "-c", "from optimum.commands.optimum_cli import main; main()"]
 
     base = Path(args.modelo).name.lower() if Path(args.modelo).exists() else args.modelo.split("/")[-1].lower()
     destino = MODELOS / f"{base}-{args.precision}-mio"
     if destino.exists():
         shutil.rmtree(destino, ignore_errors=True)
-    comando = [cli, "export", "openvino", "-m", args.modelo, "--task", "text-generation-with-past",
-               *OPCIONES[args.precision], str(destino)]
-    print("\n> " + " ".join(comando) + "\n", flush=True)
+    argumentos = ["export", "openvino", "-m", args.modelo, "--task", "text-generation-with-past",
+                  *OPCIONES[args.precision], str(destino)]
+    comando = cli + argumentos
+    print("\n> optimum-cli " + " ".join(argumentos) + "\n", flush=True)
 
     entorno = dict(os.environ)
     if Path(args.modelo).exists():

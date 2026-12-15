@@ -55,9 +55,9 @@ python -m pip install -r requirements.txt
 copy env_example.txt .env
 ```
 
-Usa `python -m pip` y no `pip` a secas: si Windows tiene activo el Control inteligente de aplicaciones,
-bloquea `pip.exe` ("bloqueado por la directiva de Device Guard"). No hace falta apagar esa protección.
-Las carpetas `salidas` y `evidencias` se crean solas la primera vez.
+- Usa siempre `python -m pip` y no `pip` a secas (ver [Problemas comunes](#problemas-comunes-al-instalar)).
+- `copy env_example.txt .env` es opcional: el asistente no usa llaves y el código ya apaga la telemetría.
+- Las carpetas `salidas` y `evidencias` no vienen en el repositorio (van vacías) y se crean solas la primera vez.
 
 ## Descargar y convertir el modelo
 
@@ -71,9 +71,24 @@ python convertir.py --modelo modelos\originales\Qwen3-0.6B   # optimum-cli ... I
 python inspeccionar_ir.py      # qué hay dentro del modelo convertido
 ```
 
+Para usar el asistente basta el segundo comando (`--ya-convertido`); los de 0.6B solo demuestran la conversión.
 Las descargas son el ÚNICO paso con internet. Con 16 GB de RAM libres o más puedes convertir tú el 1.7B
 (`python descargar_modelo.py` y `python convertir.py`) y poner `modelo: modelos/qwen3-1.7b-int4-mio` en la política. Ver
 [HARDWARE_PLAN.md](HARDWARE_PLAN.md).
+
+## Problemas comunes al instalar
+
+Windows 11 con **Control inteligente de aplicaciones** bloquea los archivos `.exe` y `.dll` nuevos sin firma.
+No hace falta apagar esa protección (y no se puede volver a encender sin reinstalar Windows).
+
+| Mensaje | Causa | Solución |
+|---|---|---|
+| `pip.exe ha sido bloqueado por la directiva de Device Guard` | Windows bloquea el lanzador `pip.exe` | Usa `python -m pip install -r requirements.txt` con el entorno activado (debe verse `(.venv)`) |
+| `Una directiva de Control de aplicaciones bloqueó este archivo` al importar scipy | DLL nuevo de scipy 1.17 o mayor | Ya resuelto: `requirements.txt` fija `scipy<1.17` |
+| `WinError 4551 ... bloqueó este archivo` al correr `convertir.py` | Windows bloquea `optimum-cli.exe` | Ya resuelto: `convertir.py` llama a optimum a través de `python` |
+| `fijas.carpeta_escritura: 'salidas' debe ser una carpeta dentro del proyecto` | La carpeta `salidas` no viene en el repositorio | Ya resuelto: se crea sola. En versiones anteriores: `mkdir salidas` |
+| `No encuentro ...\modelos\qwen3-1.7b-int4-ov\openvino_model.xml` | Falta descargar el modelo | `python descargar_modelo.py --ya-convertido` |
+| El programa se cierra sin mensaje con `dispositivo: GPU` (código -1073741819) | La GPU no es Intel (por ejemplo, Radeon integrada) | Deja `dispositivo: CPU` en `politica\politica.yaml` |
 
 ## Uso
 
