@@ -51,9 +51,13 @@ cd teramorphosis-agente-local
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 copy env_example.txt .env
 ```
+
+Usa `python -m pip` y no `pip` a secas: si Windows tiene activo el Control inteligente de aplicaciones,
+bloquea `pip.exe` ("bloqueado por la directiva de Device Guard"). No hace falta apagar esa protección.
+Las carpetas `salidas` y `evidencias` se crean solas la primera vez.
 
 ## Descargar y convertir el modelo
 

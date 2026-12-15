@@ -82,6 +82,10 @@ def errores_de(datos: dict) -> list[str]:
         e.append("fijas.guardia_salida: usa activa o apagada")
     if fijas["red_por_defecto"] != "negar":
         e.append("fijas.red_por_defecto: solo se acepta 'negar' (OWASP: bloquear por defecto)")
+    esc = str(fijas["carpeta_escritura"])
+    if ".." not in esc and not Path(esc).is_absolute():
+        # GitHub no guarda carpetas vacías: en una instalación limpia se crea aquí
+        (RAIZ / esc).mkdir(exist_ok=True)
     for k in ("carpeta_lectura", "carpeta_escritura"):
         if not (RAIZ / str(fijas[k])).is_dir() or ".." in str(fijas[k]):
             e.append(f"fijas.{k}: '{fijas[k]}' debe ser una carpeta dentro del proyecto")
