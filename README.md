@@ -51,10 +51,11 @@ cd teramorphosis-agente-local
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c sbom\requirements.lock
 copy env_example.txt .env
 ```
 
+- `-c sbom\requirements.lock` instala exactamente las versiones probadas (Windows ya confía en sus archivos; una versión más nueva puede traer un DLL que bloquee).
 - Usa siempre `python -m pip` y no `pip` a secas (ver [Problemas comunes](#problemas-comunes-al-instalar)).
 - `copy env_example.txt .env` es opcional: el asistente no usa llaves y el código ya apaga la telemetría.
 - Las carpetas `salidas` y `evidencias` no vienen en el repositorio (van vacías) y se crean solas la primera vez.
@@ -85,6 +86,7 @@ No hace falta apagar esa protección (y no se puede volver a encender sin reinst
 |---|---|---|
 | `pip.exe ha sido bloqueado por la directiva de Device Guard` | Windows bloquea el lanzador `pip.exe` | Usa `python -m pip install -r requirements.txt` con el entorno activado (debe verse `(.venv)`) |
 | `Una directiva de Control de aplicaciones bloqueó este archivo` al importar scipy | DLL nuevo de scipy 1.17 o mayor | Ya resuelto: `requirements.txt` fija `scipy<1.17` |
+| `DLL load failed ... Una directiva de Control de aplicaciones bloqueó este archivo` (scikit-learn u otra librería) | Windows aún no confía en ese DLL | El asistente ya no usa scikit-learn (TF-IDF propio en `skills.py`). Si pasa al convertir, instala las versiones probadas con `-c sbom\requirements.lock` o usa el INT4 ya convertido (`--ya-convertido`) |
 | `WinError 4551 ... bloqueó este archivo` al correr `convertir.py` | Windows bloquea `optimum-cli.exe` | Ya resuelto: `convertir.py` llama a optimum a través de `python` |
 | `fijas.carpeta_escritura: 'salidas' debe ser una carpeta dentro del proyecto` | La carpeta `salidas` no viene en el repositorio | Ya resuelto: se crea sola. En versiones anteriores: `mkdir salidas` |
 | `No encuentro ...\modelos\qwen3-1.7b-int4-ov\openvino_model.xml` | Falta descargar el modelo | `python descargar_modelo.py --ya-convertido` |
